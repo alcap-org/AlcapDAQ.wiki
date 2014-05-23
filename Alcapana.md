@@ -11,8 +11,6 @@ It takes a .mid file as an input and outputs a hist file, containing any histogr
 
 This documentation will have a page for each module in alcapana, explaining what it does and what it produces, as well as instructions of how to run alcapana both locally and on Merlin for production runs.
 
-### Modules
-
 ### Instructions
 **Running on a Local Machine**
 
@@ -31,3 +29,24 @@ odbedit -c "load run#####.odb"
 Instructions for the first alcapana production run can be found on [elog:76](https://muon.npl.washington.edu/elog/mu2e/Analysis-R13/76).
 
 Future instructions will be written here.
+
+### Modules
+**Data Quality Modules**  
+For the first alcapana production run, we wrote several modules to produce histograms that we could use to validate the quality of the data.
+ - MDQ_Amplitude
+ - MDQ_DigitizerOverflow
+ - MDQ_FADCBufferOverflow
+ - MDQ_FADCPacketLoss
+ - MDQ_IslandCounter
+ - MDQ_IslandLength
+ - MDQ_IslandRate
+ - MDQ_IslandTimestamp
+ - MDQ_muScTDiff
+ - MDQ_PulseShapes
+ - MDQ_RunTime
+ - MDQ_TDCCheck
+
+### Scripts
+There have been a few scripts written that use output from alcapana for the following tasks:
+ - Picture Book Generation
+ - ODB Corrections
