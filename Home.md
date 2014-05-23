@@ -4,7 +4,7 @@ We'll update this wiki with tutorials and instructions of how to use various thi
 
 AE: A useful markdown thing I've just learned is that, if you want a simple line break (i.e. without a blank line), then you need to type two spaces and then enter
 
-AE: Another useful thing that might help with writing a lot of pages at once (and possibly adding subfolders but I won't try that yet) is that you can clone a wiki like a normal repository:  
+AE: Another useful thing that might help with writing a lot of pages at once (and possibly adding subfolders but I won't try that yet - didn't work :( ) is that you can clone a wiki like a normal repository:  
 `git clone git@github.com:alcap-org/AlcapDAQ.wiki.git`
 
 ### General Development
