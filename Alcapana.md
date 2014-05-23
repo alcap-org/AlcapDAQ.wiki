@@ -14,3 +14,20 @@ This documentation will have a page for each module in alcapana, explaining what
 ### Modules
 
 ### Instructions
+**Running on a Local Machine**
+
+To run alcapana you need to use the command:  
+`./alcapana -i run#####.mid -o [hist_file] -T [tree_file]`
+
+_Note the following information may be outdated!_  
+You will also need to ensure that you have the correct ODB files loaded: 
+``` 
+odbedit -c "load analyzer/odb/Defaults.odb"
+odbedit -c "load run#####.odb"
+```
+
+**Production Runs**
+
+Instructions for the first alcapana production run can be found on [elog:76](https://muon.npl.washington.edu/elog/mu2e/Analysis-R13/76).
+
+Future instructions will be written here.
