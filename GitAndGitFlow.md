@@ -17,6 +17,7 @@ If you do have git flow installed, do the following:
 (The `-d` option tells git flow to use the default prefixes for the different branch types).
 
 ### Feature Branches
+**Starting a Feature Branch**  
 When you want to add a new feature, type the following commands:  
 ` > git flow feature start [feature_name]`  
 where feature_name is a descriptive name for your feature.
@@ -24,3 +25,9 @@ where feature_name is a descriptive name for your feature.
 This will automatically create a branch of develop and move you over to the new branch. To check you can type the command `git branch` which will list all the branches you have locally, with the branch you are currently on denoted by an asterisk.
 
 (Some other useful options to `git branch` are `-a` to print both local and remote branches and `-v`, `-vv` or `-vvv` to get a more verbose output with things like the last commit message on each branch and which remote branch each local branch is tracking)
+
+**Publishing a Feature Branch**  
+One of the first things you should do once you create a new feature branch is to "publish" it. This just means that the branch will be pushed to GitHub for everyone to see what's being worked on.
+
+To do this type the command:  
+`> git flow feature publish [feature_name]`
