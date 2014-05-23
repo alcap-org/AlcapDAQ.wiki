@@ -33,7 +33,7 @@ Future instructions will be written here.
 ### Modules
 **Data Quality Modules**  
 For the first alcapana production run, we wrote several modules to produce histograms that we could use to validate the quality of the data.
- - [MDQ_Amplitude](Alcapana:MDQ_Amplitude)
+ - [MDQ_Amplitude](Alcapana_MDQ_Amplitude)
  - [MDQ_DigitizerOverflow](Alcapana:MDQ_DigitizerOverflow)
  - [MDQ_FADCBufferOverflow](Alcapana:MDQ_FADCBufferOverflow)
  - [MDQ_FADCPacketLoss](Alcapana:MDQ_FADCPacketLoss)
