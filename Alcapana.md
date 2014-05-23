@@ -33,20 +33,35 @@ Future instructions will be written here.
 ### Modules
 **Data Quality Modules**  
 For the first alcapana production run, we wrote several modules to produce histograms that we could use to validate the quality of the data.
- - MDQ_Amplitude
- - MDQ_DigitizerOverflow
- - MDQ_FADCBufferOverflow
- - MDQ_FADCPacketLoss
- - MDQ_IslandCounter
- - MDQ_IslandLength
- - MDQ_IslandRate
- - MDQ_IslandTimestamp
- - MDQ_muScTDiff
- - MDQ_PulseShapes
- - MDQ_RunTime
- - MDQ_TDCCheck
+ - MDQ_Amplitude (TODO: Add link)
+ - MDQ_DigitizerOverflow (TODO: Add link)
+ - MDQ_FADCBufferOverflow (TODO: Add link)
+ - MDQ_FADCPacketLoss (TODO: Add link)
+ - MDQ_IslandCounter (TODO: Add link)
+ - MDQ_IslandLength (TODO: Add link)
+ - MDQ_IslandRate (TODO: Add link)
+ - MDQ_IslandTimestamp (TODO: Add link)
+ - MDQ_muScTDiff (TODO: Add link)
+ - MDQ_PulseShapes (TODO: Add link)
+ - MDQ_RunTime (TODO: Add link)
+ - MDQ_TDCCheck (TODO: Add link)
+
+**Tree Output Modules**  
+The following modules are used to convert the raw data into the ROOT tree file:  
+ - MTreeOutput (TODO: Add link)
+ - MOctalFADCProcessRaw (TODO: Add link)
+ - MDT5720ProcessRaw (TODO: Add link)
+ - MV1724ProcessRaw (TODO: Add link)
+ - MCaenCompProcessRaw (TODO: Add link)
+
+**Pulse Classes**
+All the pulse classes that we use in both alcapana and rootana are in the alcapana src/ directory. This for [insert reason here] and will are explained [elsewhere](link):
+ - TPulseIsland
+ - TAnalysedPulse
+ - TDetectorPulse
+ - TMuonEvent
 
 ### Scripts
 There have been a few scripts written that use output from alcapana for the following tasks:
- - Picture Book Generation
- - ODB Corrections
+ - Picture Book Generation (TODO: Add link)
+ - ODB Corrections (TODO: Add link)
