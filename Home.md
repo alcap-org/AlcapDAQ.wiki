@@ -2,6 +2,8 @@
 
 We'll update this wiki with tutorials and instructions of how to use various things. Feel free to edit and add stuff as you learn :)
 
+AE: A useful markdown thing I've just learned is that, if you want a simple line break (i.e. without a blank line), then you need to type two spaces and then enter
+
 [Alcapana] (Alcapana)
 
 [Git and Git Flow](GitAndGitFlow)
