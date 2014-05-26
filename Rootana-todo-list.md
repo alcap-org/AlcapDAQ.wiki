@@ -1,0 +1,40 @@
+This is a todo list for rootana tasks.  Some may be turned into tickets when and if necessary for wider discussion.  Not all of these tasks are high priority or necessarily likely to be completed.
+
+### Overall tasks  
+- [x] MakeDetectorPulses
+- [x] MakeMuonEvent
+- [ ] Combination generator
+- [ ] ? Message service #16 
+
+### Compilation 
+- [ ] Tidy up compilation warnings
+- [ ] Build the Alcapana data classes needed by rootana internally (so we don't need to compile alcapana first) #27 
+
+### Tidy up TAP generators
+- [ ] generators should return an int to show success / falure from ProcessPulses
+- [ ] Use ModulesParser to handle config file
+
+### MakeDetectorPulses
+- [x] Check that the module is finished
+- [x] Check that the first generator exists
+- [ ] Make sure it can handle multiple TAP generators
+- [ ] Option to run multiple TDP generators in parallel
+- [ ] Should TDPs inherit from TAP and use virtual methods in TAP for GetAmplitude and GetTime?
+- [ ] generators should return an int to show success / falure from ProcessPulses
+- [ ] Where does pile-up fit into this and how do we raise it
+
+### MakeMuonEvent 
+- [x] Check that the module is finished
+- [x] Implement the first generator exists
+
+### Modules parsing 
+- [ ] Make string comparisons case independent
+- [ ] Provide mechanism to make some options required and or given default values
+
+### Modules navigator 
+- [ ] Make sure modules iterator uses modules file order
+
+### Documentation 
+- [ ] Write up tutorials for making a TAP, TDP and TME generator #13 
+- [ ] Write up tutorials for making a module #13 
+- [ ] Look into github hosting doxygen
