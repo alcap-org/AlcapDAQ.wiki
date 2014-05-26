@@ -66,4 +66,4 @@ All the pulse classes that we use in both alcapana and rootana are in the alcapa
 ### Scripts
 There have been a few scripts written that use output from alcapana for the following tasks:
  - Picture Book Generation (TODO: Add link)
- - ODB Corrections (TODO: Add link)
+ - [ODB Corrections](ODB Check)
