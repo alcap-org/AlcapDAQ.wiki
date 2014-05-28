@@ -56,3 +56,12 @@ I think (feel free to disagree with me) that the default merge commit for featur
 
 ### Conclusion
 That's everything I can think of for the time being. If you have any questions then you can open an issue on the repository and between us we can somehow reach an answer.
+
+### Useful Tips
+Here's a macro I got from a colleague a while ago that I find really useful. Add this to your .bash_profile:  
+```
+git config --global alias.lg "log --color --graph 
+--pretty=format:'%Cred%h%Creset -%C(yellow)%d%Creset %s %Cgreen(%cr)%C(bold 
+blue)<%an>%Creset' --abbrev-commit"
+```
+then the command ```git lg``` gives you a beautiful commit history to look at.
