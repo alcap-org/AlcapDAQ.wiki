@@ -25,7 +25,7 @@ which currently (28th May '14) gives:
   -r <PSI run number>            Run number specification for the shrubs.
   -m <modules file>              Name of the MODULES file to be used.
 ```
-All other run-time configuration is currently controlled by the [MODULES file](#Modules)
+All other run-time configuration is currently controlled by the [MODULES file](#modules)
 
 ## Compiling
 1. Go to the AlcapDAQ directory and source the setup script: `. thisdaq.sh`
@@ -53,6 +53,9 @@ Currently the available modules are:
 - [ExportPulses](rootana_module_ExportPulses) - Draw a pulse
 
 See [here](rootana_create_module) for a walk-through to setup a new module.
+
+## Access to data within the code
+Access to all data within rootana is handled by the [EventNavigator](rootana_eventNavigator).
 
 ## On-going development
 A list of things still being developed is kept [here](rootana_todo_list)
