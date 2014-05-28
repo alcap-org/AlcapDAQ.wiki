@@ -42,10 +42,25 @@ There is no difference with working on a feature branch as with any other type o
 In general, it's a good idea to commit often, _even small changes_, and then when enough commits have been made you should push.
 
 **Finishing a Feature Branch**  
-Once your feature is ready to be merged back into develop (do we need to have a process of asking John first?) run the following commands:
-```> git flow feature rebase ```  
-this will just shift your branch's history to the HEAD of develop in case someone else has merged another feature branch in since you created yours.
+Once your feature is ready to be merged back into develop (do we need to have a process of asking John first?). We first need to check that there have been no changes to develop since we created our feature branch:  
+```> git pull ```  
+if everything is up to date then we can skip to finishing the next couple of paragraphs (up to git flow feature finish).
 
+First, pull the changes into the develop branch directly:  
+```
+> git checkout develop
+> git pull
+```
+and now we can go back and update our feature branch  
+```
+> git checkout [feature_name]
+> git flow feature rebase
+```  
+this will just shift your branch's history to the HEAD of develop in case someone else has merged another feature branch in since you created yours. (More information and an example [here](GitAndGitFlow-Rebasing))  
+We now need to pull again on the feature branch (I'm not sure why. Can someone explain?)  
+``` git pull ```
+
+Now that we have the latest version of the develop branch and our feature branch is up to date, we can finish:  
 ```  
 > git flow feature finish -F [feature_name]  
 > git push
