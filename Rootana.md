@@ -25,7 +25,8 @@ which currently (28th May '14) gives:
   -r <PSI run number>            Run number specification for the shrubs.
   -m <modules file>              Name of the MODULES file to be used.
 ```
-All other run-time configuration is currently controlled by the [[MODULES file|#Modules]]
+All other run-time configuration is currently controlled by the [MODULES file](#Modules)
+
 ## Compiling
 1. Go to the AlcapDAQ directory and source the setup script: `. thisdaq.sh`
 2. Make sure alcapana is compiled: 
@@ -35,7 +36,8 @@ cp work/user work/$USER
 cd !$
 make
 ```
-3. Then change into the rootana directory and run make there:```
+3. Then change into the rootana directory and run make there:
+```
 cd $DAQDir/analyzer/rootana
 make
 ```
