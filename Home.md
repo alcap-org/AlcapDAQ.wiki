@@ -17,6 +17,6 @@ AE: Another useful thing that might help with writing a lot of pages at once (an
 [Rootana](Rootana) - first rootana page
 
 ### Tools
-[ODBCheck](ODBCheck)
+[ODBCheck](ODB Check)
 
 [Pulse Viewer](PulseViewer)
