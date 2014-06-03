@@ -1,14 +1,18 @@
 # Summary
-Looks through ODB and Low Level Data Quality (LLDQ) histograms to estimate what are the *Pedestal*, *Polarity*, and *TimeShift* (called *Offset* in the code sometimes). Outputs an ODB file to be read in on the next running of alcapana.
+Looks through ODB and Low Level Data Quality (LLDQ) histograms to estimate what are the *Pedestal*, *Polarity*, and *TimeShift* (called *Offset* in the code sometimes). It also determines whether or not a channel is *Enabled*, and under certain circumstances corrects the *Sampling Frequency*. Then outputs all of this to an ODB file to be read in on the next running of alcapana.
 
 # Algorithms
 ## Pedestal
-Looks at the Y-projection of the Shapes 2D histogram and takes the bin with the highest value.
+Looks at the Y-projection of the Shapes 2D histogram and takes the bin with the highest value. It looks at least 5 bins away from the upper and lower rail in an effort to avoid overflows.
 ## Polarity
-Looks for the farthest non-zero bin from the pedestal; the polarity is in this direction.
+Looks for the farthest non-zero bin from the pedestal in the same histogram as the Pedestal; the polarity is in this direction. Again, looks at least 5 bins away from the edges.
 ## TimeShift
 Looks at the muSc timing correlation plots and takes the bin with the largest value. If there aren't
-enough hits, rebins until a reasonable peak is seen.
+enough hits, rebins until a reasonable peak is seen. If there is no peak at least 10 samples high after 3 rebins, sets to zero.
+## Enabled
+If either of the Shapes or Timing histograms are not present or empty, the channel is considered disabled. Otherwise, it is assumed enabled. The exception is the muSc, which has an empty timing histogram.
+##Sampling Frequency
+For runs 2091-2103, the sampling frequency in the ODBs are wrong (1e+08), and are set to their correct freuqnecies (1.6129e+07). See issue #45.
 
 # Compiling
 ```
