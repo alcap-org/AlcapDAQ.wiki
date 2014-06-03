@@ -12,7 +12,7 @@ enough hits, rebins until a reasonable peak is seen. If there is no peak at leas
 ## Enabled
 If either of the Shapes or Timing histograms are not present or empty, the channel is considered disabled. Otherwise, it is assumed enabled. The exception is the muSc, which has an empty timing histogram.
 ##Sampling Frequency
-For runs 2091-2103, the sampling frequency in the ODBs are wrong (1e+08), and are set to their correct freuqnecies (1.6129e+07). See issue #45.
+For runs 2091-2103, the sampling frequency in the ODBs are wrong (1e+08), and are set to their correct freuqnecies (1.6129e+07). See issue #45 for what prompted this.
 
 # Compiling
 ```
