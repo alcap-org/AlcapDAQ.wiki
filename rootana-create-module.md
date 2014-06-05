@@ -77,7 +77,17 @@ At this point, you can close the modules file and run rootana with it.  You need
 ```
 The `-r 10` option means we only process up to 10 events, useful for debugging.  See the [rootana mainpage](Rootana#Usage) for more details of the command line options.
 
-## 3. Passing options to the new module
+You should see some output from the new module, something like:
+```
+-----MyFirstModule::BeforeFirstEntry(): I'm debugging!
+-----MyFirstModule::BeforeFirstEntry(): x_max is: 100
+...
+...
+-----MyFirstModule::AfterLastEntry(): I'm debugging!
+```
+If you don't, make sure your module file has the `debug=all` option set near the top of the file, before any of the section headers.
+
+## 3. Passing options to modules: Alias sections
 Now I'll look at how modules get options from a MODULES file.
 Open up the implementation file of the new module, and find the constructor, somewhere near the top.
 
@@ -93,4 +103,19 @@ The key points to notice:
 1. The constructor of a module **always** receives a pointer to modules::options.  This is passed on to base class which means we can set common options for all modules quite easily.  
 > **Tip:** Options at the top of the Modules file (before any section header) are used as global options.  For example, give `debug=all` before a section header and every module will be passed the `debug` option.  The modules base class then uses this to set the `Debug()` method to return `true` or `false` for debug mode.
 
-2. You can obtain different types of variables from the module's options.  As well as `GetDouble` you can call:`GetInt`, `GetString` and `GetBool`.  Each returns the type you would expect and takes as the first argument the name of the option (the part to the left of the equals sign in the modules file).  You can also specify a default value to return if the option wasn't provided by using the second argument.  Look at the [header file for modules::options](blob/develop/analyzer/rootana/src/framework/ModulesOptions.h) for more.
+2. You can obtain different types of variables from the module's options.  As well as `GetDouble` you can call:`GetInt`, `GetString` and `GetBool`.  Each returns the type you would expect and takes as the first argument the name of the option (the part to the left of the equals sign in the modules file).  You can also specify a default value to return if the option wasn't provided by using the second argument.  Look at the [header file for modules::options](../blob/develop/analyzer/rootana/src/framework/ModulesOptions.h) for more possible getters (TODO: link to the doxygen version when it's ready).
+
+All this mechanism allows us to send controls into a module without having to recompile.  If you followed the steps above, we gave an alias for the new module when we asked to run with it in the MODULES section:
+```cfg
+my_first_module = MyFirstModule
+```
+
+Now we can use that alias to create a section in the modules file and pass in options to that module. To show this,  open the testModule.txt file again and scroll to the last section (probably named draw_pulses).  Create a new section using the alias from above and give the `x_max` option some value.  The new section should look like:
+```cfg
+[my_first_module]
+x_max=283
+```
+
+Now run rootana again.  The output should now show a different value for x_max.
+
+## 3. Passing options to modules: Constructor-type arguments
