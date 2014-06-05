@@ -136,7 +136,9 @@ MyFirstModule(213)
 ```
 when we run again, we will now see the value of x_max is changed from the default 100 to 213.
 
-Note that we didn't need to remove the alias.  However, if we had not done this, the section later on would over-ride the value of x_max.  This way, the later section is silently ignored.
+**Notes:**
+- We didn't need to remove the alias.  However, if we had not done this, the section later on would over-ride the value of x_max.  This way, the later section is silently ignored.
+- If you do give argument names to `ALCAP_REGISTER_MODULE`, this doesn't force to use the constructor-style approach in the modules file, it just gives you the option to do this.  I suspect that most options will be given using aliased sections, but some very simple modules, that make a single plot for instance may be happier using the constructor-style approach.
 
 ## 5. Flesh out the module
 **Todo:**
