@@ -118,4 +118,46 @@ x_max=283
 
 Now run rootana again.  The output should now show a different value for x_max.
 
-## 3. Passing options to modules: Constructor-type arguments
+## 4. Passing options to modules: Constructor-type arguments
+There is one other way to get options to a module, which is to treat the Module name in the list of Modules like a constructor.  Any number of arguments can be given this way, but for them to be meaningful we need to name them.  
+
+To see how we do this, open the implementation file of the new module and go to the bottom, to the line looking something like:
+```cpp
+ALCAP_REGISTER_MODULE(MyFirstModule,x_max);
+```
+
+The primary reason for this line is to tell rootana that this module exists.  This is the purpose of the first argument.  Every subsequent argument is then used to name the possible arguments that this module might get.  Because this skeleton modules file has already named an argument x_max, if we go back to the modules file and replace the line:
+```cfg
+my_first_module = MyFirstModule
+```
+with:
+```cfg
+MyFirstModule(213)
+```
+when we run again, we will now see the value of x_max is changed from the default 100 to 213.
+
+Note that we didn't need to remove the alias.  However, if we had not done this, the section later on would over-ride the value of x_max.  This way, the later section is silently ignored.
+
+## 5. Flesh out the module
+**Todo:
+- Event navigator, access to data object and storing them
+- Saving plots
+- Drawing pulses with ExportPulse
+- General tips, requests, ideas etc
+**
+
+# Creating TAP, TDP and TME Generators
+These generators use a very similar interface to the one described above.
+You can also use the `CreateModule.sh` script to produce a template by giving a second argument of the type of generator you want, for example:
+```bash
+cd $ROOTANA_HOME
+./scripts/CreateModule MyFirstAPGenerator TAP_generator
+```
+The key differences between generators and modules:
+- At this time, generators don't use the modules file in the same way, it depends on the calling module (such as MakeAnalysedPulses for TAP generators) as to how options from the file get passed through to the generator.
+- All generators must end with:
+  * APGenerator for Analysed pulse generators
+  * DPGenerator for Detector pulse generators
+  * MEGenerator for Muon event generators
+  This is used so that in the Register macro, the name of the class should drop the ..Generator part.  The same is true in the modules file, where this part of the name is not needed.
+ - Generators have different base methods to implement.
