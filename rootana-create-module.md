@@ -139,15 +139,16 @@ when we run again, we will now see the value of x_max is changed from the defaul
 Note that we didn't need to remove the alias.  However, if we had not done this, the section later on would over-ride the value of x_max.  This way, the later section is silently ignored.
 
 ## 5. Flesh out the module
-**Todo:
+**Todo:**
 - Event navigator, access to data object and storing them
+  * Have to wait for Phill to finish interface
 - Saving plots
 - Drawing pulses with ExportPulse
+  * Probably put elsewhere
 - General tips, requests, ideas etc
-**
 
 # Creating TAP, TDP and TME Generators
-These generators use a very similar interface to the one described above.
+These generators use a very similar interface to the one described above for modules.
 You can also use the `CreateModule.sh` script to produce a template by giving a second argument of the type of generator you want, for example:
 ```bash
 cd $ROOTANA_HOME
