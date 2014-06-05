@@ -38,3 +38,35 @@ For now though, let's try running make from `ROOTANA_HOME` and test the new modu
 cd $ROOTANA_HOME
 make
 ```
+
+Assuming that completes without a problem (the final line should read: `Building Rootana`) we're good to try running.
+
+## 2. Run with the new module
+Now we need to go back to the testModule.txt file.  This file is an example of what we're calling a MODULES file and tells rootana how to run.  It tells rootana which modules to run with and how to configure each one.
+
+To use your new module, open this file in a text editor.
+> **Tip:** If you're working with vim, run `:set syn=cfg` which will highlight this file nicely.  If you're not working with vim, try switching to vim!
+
+It's worth reading through the comments in this file as they explain a lot of how the file works.  Actually, I'm not going to copy this here (so I only need to maintain one area), so that's the best place right now to understand the file.  I'll wait a while for you to read it.....
+
+
+Once you're satisfied with reading things, go to the part of the file which says: `[MODULES]`.  You should see (without the comments):
+```cfg
+[ MODULES ]
+analyse_pulses = MakeAnalysedPulses 
+detector_pulses = MakeDetectorPulses
+muon_events = MakeMuonEvents
+draw_pulses = ExportPulse
+```
+
+To use our new module, add it's name to this list, ideally just above ExportPulse.  Let's also give it an alias so we can use a later section of the file to give the module options.  The alias is the part to the left of the equals sign.  
+
+The MODULES section should now look something like:
+```cfg
+[ MODULES ]
+analyse_pulses = MakeAnalysedPulses 
+detector_pulses = MakeDetectorPulses
+muon_events = MakeMuonEvents
+my_first_module = MyFirstModule
+draw_pulses = ExportPulse
+```
