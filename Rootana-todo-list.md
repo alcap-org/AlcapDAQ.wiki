@@ -28,7 +28,7 @@ This is a todo list for rootana tasks.  Some may be turned into tickets when and
 ### MakeMuonEvent 
 - [x] Check that the module is finished
 - [x] Implement the first generator exists
-- [ ] Use modules factory mechanism to manage creating generators
+- [x] Use modules factory mechanism to manage creating generators
 
 ### Modules parsing 
 - [ ] Make string comparisons case independent
@@ -38,6 +38,11 @@ This is a todo list for rootana tasks.  Some may be turned into tickets when and
 
 ### Modules navigator 
 - [ ] Make sure modules iterator uses modules file order
+
+### CreateModules script
+- [ ] Create template TAP generator
+- [ ] Create template TDP generator
+- [ ] Create template TME generator
 
 ### Documentation 
 - [ ] Write up tutorials for making a TAP, TDP and TME generator #13 
