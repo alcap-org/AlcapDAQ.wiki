@@ -44,6 +44,10 @@ This is a todo list for rootana tasks.  Some may be turned into tickets when and
 - [ ] Create template TDP generator
 - [ ] Create template TME generator
 
+### ExportPulse module
+- Extend TAP class to provide DrawPulse(TCanvas*) virtual method
+- Add new method to register a TAP to be drawn
+
 ### Documentation 
 - [ ] Write up tutorials for making a TAP, TDP and TME generator #13 
 - [ ] Write up tutorials for making a module #13 
