@@ -155,9 +155,9 @@ cd $ROOTANA_HOME
 ```
 The key differences between generators and modules:
 - At this time, generators don't use the modules file in the same way, it depends on the calling module (such as MakeAnalysedPulses for TAP generators) as to how options from the file get passed through to the generator.
-- All generators must end with:
+- All generators must end with {AP,DP,ME}Generator.  This is used so that in the Register macro, the name of the class should drop the ..Generator part.  The same is true in the modules file, where this part of the name is not needed. 
   * APGenerator for Analysed pulse generators
   * DPGenerator for Detector pulse generators
   * MEGenerator for Muon event generators
-  This is used so that in the Register macro, the name of the class should drop the ..Generator part.  The same is true in the modules file, where this part of the name is not needed.
- - Generators have different base methods to implement.
+- The preprocessor macro to register a generator is `ALCAP_TAP_GENERATOR`,  `ALCAP_TDP_GENERATOR` and  `ALCAP_TME_GENERATOR` for the corresponding pulse types.  The arguments that this macro takes are equivalent to those for registering a module, except for the naming convention mentioned above.
+- Generators have different base methods to implement. Look at the base classes (TV...Generator) for what they are.
