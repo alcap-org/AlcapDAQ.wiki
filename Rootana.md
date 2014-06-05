@@ -52,7 +52,7 @@ Currently the available modules are:
 - [MakeMuonEvents](rootana_module_MakeMuonEvents) - Create TMuonEvents from TDetectorPulses
 - [ExportPulses](rootana_module_ExportPulses) - Draw a pulse
 
-See [here](rootana_create_module) for a walk-through to setup a new module.
+See [here](rootana-create-module) for a walk-through to setup a new module.
 
 ## Access to data within the code
 Access to all data within rootana is handled by the [EventNavigator](rootana_eventNavigator).
