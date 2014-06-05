@@ -70,3 +70,27 @@ muon_events = MakeMuonEvents
 my_first_module = MyFirstModule
 draw_pulses = ExportPulse
 ```
+
+At this point, you can close the modules file and run rootana with it.  You need an input file (one of alcapana's output tree files) to be able to run rootana.  If this file is called `input.root`, run rootana with:
+```bash
+./rootana -m src/testModule.txt -i input.root -o output.root -r 10
+```
+The `-r 10` option means we only process up to 10 events, useful for debugging.  See the [rootana mainpage](Rootana#Usage) for more details of the command line options.
+
+## 3. Passing options to the new module
+Now I'll look at how modules get options from a MODULES file.
+Open up the implementation file of the new module, and find the constructor, somewhere near the top.
+
+The code there should look something like:
+```cpp
+MyFirstModule::MyFirstModule(modules::options* opts):
+   FillHistBase("MyFirstModule",opts){
+  fXMax=opts->GetDouble("x_max",100); 
+}
+```
+The key points to notice:
+
+1. The constructor of a module **always** receives a pointer to modules::options.  This is passed on to base class which means we can set common options for all modules quite easily.  
+> **Tip:** Options at the top of the Modules file (before any section header) are used as global options.  For example, give `debug=all` before a section header and every module will be passed the `debug` option.  The modules base class then uses this to set the `Debug()` method to return `true` or `false` for debug mode.
+
+2. You can obtain different types of variables from the module's options.  As well as `GetDouble` you can call:`GetInt`, `GetString` and `GetBool`.  Each returns the type you would expect and takes as the first argument the name of the option (the part to the left of the equals sign in the modules file).  You can also specify a default value to return if the option wasn't provided by using the second argument.  Look at the [header file for modules::options](blob/develop/analyzer/rootana/src/framework/ModulesOptions.h) for more.
