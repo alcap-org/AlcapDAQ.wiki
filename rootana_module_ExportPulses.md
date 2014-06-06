@@ -6,7 +6,9 @@ In the modules file (loaded in rootana via the ```-m``` flag) all you need is
 
 ```
 [ MODULES ]
+...
 export_module_instance = ExportPulse
+...
 ```
 
 ## Module Code
