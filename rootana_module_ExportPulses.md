@@ -30,6 +30,7 @@ If you want to have a TAP drawn, in your code you would call
 if (ExportPulse::Instance()) {
     ExportPulse::Instance()->AddToExportList(detector_name, a_TAP_to_draw);
 }
+```
 where `detector_name` is the name of the channel the pulse came from and `a_TAP_to_draw` is a pointer to the TAnalysedPulse you want to draw.  Using this method will draw both the TAP and the TPI that produced it.  The TAP is drawn using either TAnalysedPulse::Draw or, if a specialised TAP is used that overloads this function, the TAP is drawn using that.
 
 ## Drawing a pulse: from the modules file
