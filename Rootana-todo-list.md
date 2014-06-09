@@ -11,7 +11,7 @@ This is a todo list for rootana tasks.  Some may be turned into tickets when and
 - [ ] Build the Alcapana data classes needed by rootana internally (so we don't need to compile alcapana first) #27 
 
 ### Tidy up TAP generators
-- [ ] generators should return an int to show success / falure from ProcessPulses
+- [x] generators should return an int to show success / falure from ProcessPulses
 - [ ] Use ModulesParser to handle config file
 - [x] Use modules factory mechanism to manage creating generators
 
@@ -37,18 +37,18 @@ This is a todo list for rootana tasks.  Some may be turned into tickets when and
 - [ ] Provide mechanism to have options print warnings when using default values
 
 ### Modules navigator 
-- [ ] Make sure modules iterator uses modules file order
+- [x] Make sure modules iterator uses modules file order
 
 ### CreateModules script
-- [ ] Create template TAP generator
+- [x] Create template TAP generator
 - [ ] Create template TDP generator
 - [ ] Create template TME generator
 
 ### ExportPulse module
-- Extend TAP class to provide DrawPulse(TCanvas*) virtual method
-- Add new method to register a TAP to be drawn
+- [x] Extend TAP class to provide DrawPulse(TCanvas*) virtual method
+- [x] Add new method to register a TAP to be drawn
 
 ### Documentation 
 - [ ] Write up tutorials for making a TAP, TDP and TME generator #13 
-- [ ] Write up tutorials for making a module #13 
-- [ ] Look into github hosting doxygen
+- [x] Write up tutorials for making a module #13 
+- [x] Look into github hosting doxygen
