@@ -43,7 +43,7 @@ Use the channel to draw from as the option name and give a colon separated list 
 export_module = ExportPulse
 ...
 
-[export_module_instance]
+[export_module]
 Ge-F = 2(1) : 100(5)
 ```
 
