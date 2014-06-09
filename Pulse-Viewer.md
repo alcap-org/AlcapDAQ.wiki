@@ -14,6 +14,8 @@ $ root -l
 
 After compiling a list of detectors (there's room for improvement here), you can choose which detector to examine and then move forward and backward through the pulses. You can't edit the canvas. You can save all the pulses you want to a file name "pulses.root".
 
-## Andy and Ben's
+## Rootana pulse viewer
 
-Ben started implementing a rootana module called ExportPulses. He can go into more detail here but the idea is that as you're processing pulses and find one that's interesting (e.g. a poor chi^2 fit) then you can ask the ExportPulses module to histogram that TPI and save it to your output file.
+Andy and Ben implemented a rootana module called [ExportPulses](rootana_module_ExportPulses). The idea is that as you're processing pulses and find one that's interesting (e.g. a poor chi^2 fit) then you can ask the ExportPulses module to histogram that TPI and save it to your output file.
+
+There is also a [PulseViewer module](rootana_module_PulseViewer) which will plot all pulses meeting a certain criteria, specified through your rootana Modules file.
