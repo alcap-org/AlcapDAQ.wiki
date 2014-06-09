@@ -51,6 +51,7 @@ Currently the available modules are:
 - [MakeDetectorPulses](rootana_module_MakeDetectorPulses) - Create TDetectorPulses from TAnalysedPulses.
 - [MakeMuonEvents](rootana_module_MakeMuonEvents) - Create TMuonEvents from TDetectorPulses
 - [ExportPulses](rootana_module_ExportPulses) - Draw a pulse
+- [PulseViewer](rootana-module-PulseViewer) - Draw all pulses meeting a certain criteria
 
 See [here](rootana-create-module) for a walk-through to setup a new module.
 
