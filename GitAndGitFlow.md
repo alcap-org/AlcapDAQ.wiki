@@ -73,6 +73,7 @@ I think (feel free to disagree with me) that the default merge commit for featur
 That's everything I can think of for the time being. If you have any questions then you can open an issue on the repository and between us we can somehow reach an answer.
 
 ### Useful Tips
+#### Super duper git log
 Here's a macro I got from a colleague a while ago that I find really useful. Add this to your .bash_profile:  
 ```
 git config --global alias.lg "log --color --graph 
@@ -80,3 +81,24 @@ git config --global alias.lg "log --color --graph
 blue)<%an>%Creset' --abbrev-commit"
 ```
 then the command ```git lg``` gives you a beautiful commit history to look at.
+
+#### Moving commits from one branch to another
+I (ben) just hit this problem and thought I'd document it here for future reference.
+This was the situation:
+- I did `git flow feature start My_new_feature`
+- Panicked my develop branch was not up-to-date.
+- Changed to develop and pulled: `git checkout develop; git pull`
+
+At this point I meant to change back to my feature, but forgot.  So off I went committing, and only after 5 big commits did I realise I wasn't where I expected to be.
+
+So.  **Solution:**
+- `git checkout feature/My_new_feature` to change to the feature
+- `git flow feature rebase`to transfer develop's commits to the feature branch
+- `git checkout develop` to change back to develop
+- `git reset --hard HEAD~5` which permanently removed the last 5 commits on develop (see [stack overflow](http://stackoverflow.com/questions/1338728/delete-commits-from-a-branch-in-git)).
+
+Then I was able to checkout my feature again and continue as if nothing happened.  I would have gotten away with my foolishness if it wasn't for this wiki...
+
+Also, it seems like `git cherry-pick` can do similar things, but more powerfully:
+- http://www.git-scm.com/docs/git-cherry-pick/1.7.3.3
+- http://www.williambharding.com/blog/git/git-move-commit-to-another-branch/
