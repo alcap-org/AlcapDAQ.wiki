@@ -47,11 +47,26 @@ All functionality within rootana  is divided between individual modules.  Contro
 See [the modules file page](rootana_modules_file) for more on the syntax and use of this file.
 
 Currently the available modules are:
-- [MakeAnalysedPulses](rootana_module_MakeAnalysedPulses) - Create TAnalysedPulses from TPulseIslands.
-- [MakeDetectorPulses](rootana_module_MakeDetectorPulses) - Create TDetectorPulses from TAnalysedPulses.
-- [MakeMuonEvents](rootana_module_MakeMuonEvents) - Create TMuonEvents from TDetectorPulses
-- [ExportPulses](rootana_module_ExportPulses) - Draw a pulse
-- [PulseViewer](rootana-module-PulseViewer) - Draw all pulses meeting a certain criteria
+- in TAP_Generators/:  
+  - [MakeAnalysedPulses](rootana_module_MakeAnalysedPulses) - Create TAnalysedPulses from TPulseIslands.
+  - [PulseCandidateFinder_InvestigateParameters](rootana_module_PulseCandidateFinder_InvestigateParameters) - Plot the parameters that we need to look at to determine the parameter values for the PulseCandidateFinder
+  - [TemplateCreator](rootana_module_TemplateCreator) - **In Development** Will create the template of pulses for the TemplateAPGenerator
+  - in utils/:  
+    - [PulseCandidateFinder](rootana_module_PulseCandidateFinder) - A utility class that searches for and stores the locations of pulses on a TPulseIsland
+    - [TemplateArchive](rootana_module_TemplateArchive) - A utility class that handles reading and writing template histograms from a ROOT file (will be used by TemplateCreator and TemplateAPGenerator)
+    - [TemplateFitter](rootana_module_TemplateFitter) - A utility class that handles the fitting of templates (will be used by TemplateCreator and TemplateAPGenerator)
+    - [HistogramFitFCN](rootana_module_HistogramFitFCN) - The class that Minuit uses to fit histograms (will be used by TemplateCreator and TemplateAPGenerator)
+
+- in TDP_generators/:  
+  - [MakeDetectorPulses](rootana_module_MakeDetectorPulses) - Create TDetectorPulses from TAnalysedPulses.
+
+- in TME_generators/:  
+  - [MakeMuonEvents](rootana_module_MakeMuonEvents) - Create TMuonEvents from TDetectorPulses
+
+- in plotters/:  
+  - [ExportPulses](rootana_module_ExportPulses) - Draw a pulse
+  - [PulseViewer](rootana-module-PulseViewer) - Draw all pulses meeting a certain criteria
+  - [PlotPedestalAndNoise](rootana_module_PlotPedestalsAndNoise) - Plots Pedestal vs Noise for each TPulseIsland based on the first n_samples of each digitised wavefomr
 
 See [here](rootana-create-module) for a walk-through to setup a new module.
 
