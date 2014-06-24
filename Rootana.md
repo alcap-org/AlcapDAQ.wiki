@@ -66,7 +66,7 @@ Currently the available modules are:
 - in plotters/:  
   - [ExportPulses](rootana_module_ExportPulses) - Draw a pulse
   - [PulseViewer](rootana-module-PulseViewer) - Draw all pulses meeting a certain criteria
-  - [PlotPedestalAndNoise](rootana_module_PlotPedestalsAndNoise) - Plots Pedestal vs Noise for each TPulseIsland based on the first n_samples of each digitised wavefomr
+  - [PlotPedestalAndNoise](rootana_module_PlotPedestalAndNoise) - Plots Pedestal vs Noise for each TPulseIsland based on the first n_samples of each digitised wavefomr
 
 See [here](rootana-create-module) for a walk-through to setup a new module.
 
