@@ -199,7 +199,9 @@ This is a natural place to mention the batch scripts have been modified to run t
 
 # Output files
 
-The new location for files is going to be the same as before, except they'll be an additional level deep in a version directory, like ```data/tree/tree02091.root``` would become ```data/tree/v9/tree02091.root```, and the same goes for the histograms, logs, and ODB dumps. The motivation for this is that we can later on more easily delete files we know are old. Symbolic links to the most recent version are stored in the old directory, however. So you'll see ```data/tree/tree02091.root``` should point to ```data/tree/v9/tree02091.root``` until you do a new production. This means we can tell rootana what version of alcapana to run on. We'll probably never do this, but the option is there. The two strongest reasons for doing this are probably backward compatibility and the natural feel it has.
+The new location for files is going to be the same as before, except they'll be an additional level deep in a version directory, like ```data/tree/tree02091.root``` would become ```data/tree/v9/tree02091.root```, and the same goes for the histograms, logs, and ODB dumps. The motivation for this is that we can later on more easily delete files we know are old. Symbolic links to the most recent version are stored in the old directory, however. So you'll see ```data/tree/tree02091.root``` should point to ```data/tree/v9/tree02091.root``` until you do a new production. This means we can tell rootana what version of alcapana to run on. We'll probably never do this, but the option is there. The two strongest reasons for doing this are probably backward compatibility and the natural feel it has (for quirk_j, anyway).
+
+Also the log files have been moved from any version control directory.
 
 
 # Race conditions
