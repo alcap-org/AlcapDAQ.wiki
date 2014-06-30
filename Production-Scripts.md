@@ -180,7 +180,7 @@ Then, for each production, there is a "productions" table
 
 Here, a lot of the actual text has been omitted in lieu of *(italicized bracketed)* descriptors because it doesn't fit well here.
 
-The status can be any of **N**ot yet claimed, **C**laimed, **R**unning, and **F**inished. When claimed, the *user* is filled out so we know who claimed it. When the job is submitted to the grid, the *start* column is filled. And finally, when finished, the locations of several files are filled in and have the form
+The status can be any of <b>N</b>ot yet claimed, <b>C</b>laimed, <b>R</b>unning, and <b>F</b>inished. When claimed, the *user* is filled out so we know who claimed it. When the job is submitted to the grid, the *start* column is filled. And finally, when finished, the locations of several files are filled in and have the form
 
 * *tree*: /gpfs/home/<user>/data/tree/v<version>/tree<run>.root
 * *hist*: /gpfs/home/<user>/data/hist/v<version>/hist<run>.root
