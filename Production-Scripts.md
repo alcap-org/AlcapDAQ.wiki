@@ -124,15 +124,16 @@ This script requires you have a netrc file at $HOME/.netrc. The layout should be
 
 ```
 machine archivftp.psi.ch
-        login <FTPLOGIN>
-        password <FTPPASSWORD>
+        login (FTPLOGIN)
+        password (FTPPASSWORD)
 ```
 
-Where you replace the <bracketed> things with the correct information. And make sure this file is readable only by you
+Where you replace the (BRACKETED) things with the correct information. And make sure this file is readable only by you
 
 ```
-chmod 600 $HOME/.netrc
+$ chmod 600 $HOME/.netrc
 ```
+
 
 # Production Database
 
@@ -161,7 +162,7 @@ The database is composed of two important tables
 | alcapana | 2         | alcapana_v2 | 2014-05-29 00:00:00 | 2014-06-02 00:00:00 |
 | alcapana | 3         | alcapana_v3 | 2014-06-16 00:00:00 | 2014-06-20 00:00:00 |
 
-The numbers for these productions are rough to the week, but future ones will have timestamps accurate to the microsecond PSI time.
+The numbers for these productions' times are rough to the week, but future ones will have timestamps accurate to the microsecond PSI time.
 
 Then, for each production, there is a "productions" table
 
@@ -169,8 +170,8 @@ Then, for each production, there is a "productions" table
 |-------|----------|---------|---------|--------|--------|--------|-------|--------|--------|-----------|
 | *run* | *status* | *user*  | *start* | *stop* | *tree* | *hist* | *odb* | *olog* | *elog* | *modules* |
 | 2091  | F        | quirk_j | *(timestamp)* | *(timestamp)* | *(long path)* | *(long path)* | *(long path)* | *(long path)* | *(long path)* | *(a lot of text)* |
-| 2092  | R        | quirk_j | *timestamp* ||||||||
-| 2093  | R        | quirk_j | *timestamp* ||||||||
+| 2092  | R        | quirk_j | *(timestamp)* ||||||||
+| 2093  | R        | quirk_j | *(timestamp)* ||||||||
 | 2094  | C        | quirk_j |||||||||
 | 2095  | C        | quirk_j |||||||||
 | 2096  | N        ||||||||||
