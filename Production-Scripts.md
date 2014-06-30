@@ -182,15 +182,15 @@ Here, a lot of the actual text has been omitted in lieu of *(italicized brackete
 
 The status can be any of <b>N</b>ot yet claimed, <b>C</b>laimed, <b>R</b>unning, and <b>F</b>inished. When claimed, the *user* is filled out so we know who claimed it. When the job is submitted to the grid, the *start* column is filled. And finally, when finished, the locations of several files are filled in and have the form
 
-* *tree*: /gpfs/home/<user>/data/tree/v<version>/tree<run>.root
-* *hist*: /gpfs/home/<user>/data/hist/v<version>/hist<run>.root
-* *odb* : /gpfs/home/<user>/data/dump/v<version>/dump<run>.root
-* *olog*: /gpfs/home/<user>/data/log/v<version>/alcapana.run<run>.out
-* *elog*: /gpfs/home/<user>/data/log/v<version>/alcapana.run<run>.err
+* *tree*: /gpfs/home/\[user\]/data/tree/v\[version\]/tree\[run\].root
+* *hist*: /gpfs/home/\[user\]/data/hist/v\[version\]/hist\[run\].root
+* *odb* : /gpfs/home/\[user\]/data/dump/v\[version\]/dump\[run\].root
+* *olog*: /gpfs/home/\[user\]/data/log/v\[version\]/alcapana.run\[run\].out
+* *elog*: /gpfs/home/\[user\]/data/log/v\[version\]/alcapana.run\[run\].err
 
 The last two are the log files, which are just the standard output and standard error of the grid scripts.
 
-The *modules* column is a bit less nice to show. The entirety of the MODULES file in ```analyzer/work/production/``` is stored here (it's not uncommon to store entire files, called BLOBs, in a database apparently). There is a fair amount of repetitiveness here, and maybe we could just store a single instance in a <user>/data/modules/alcapana/ directory later and just point to it here. But, because the MODULES file doesn't have such a natural resting place, this is where it exists for now. The rootana production tables will be similar.
+The *modules* column is a bit less nice to show. The entirety of the MODULES file in ```analyzer/work/production/``` is stored here (it's not uncommon to store entire files, called BLOBs, in a database apparently). There is a fair amount of repetitiveness here, and maybe we could just store a single instance in a \[user\]/data/modules/alcapana/ directory later and just point to it here. But, because the MODULES file doesn't have such a natural resting place, this is where it exists for now. The rootana production tables will be similar.
 
 # Production executable
 
