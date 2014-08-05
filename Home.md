@@ -4,6 +4,7 @@ We'll update this wiki with tutorials and instructions of how to use various thi
 
 ### General Development
 [Git and Git Flow](GitAndGitFlow) - some instructions on using git and git flow
+[Merging And Tagging a New Master Version](NewMasterVersion) - instructions to merge and tag a new master version
 
 ### Alcapana
 [Alcapana] (Alcapana) - first alcapana page
