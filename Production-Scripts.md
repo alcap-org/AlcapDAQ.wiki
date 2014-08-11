@@ -44,8 +44,8 @@ Optional:
                       simultaneously.
                       (Default: 10)
     --nprep==#        Maximum number of MOIDAS files to have downloaded in
-                      addition to the one running on the grid. This means have,
-                      at most, NPROC + NPREP MIDAS files at once.
+                      addition to the one running on the grid. This means
+                      have, at most, NPROC + NPREP MIDAS files at once.
                       (Default: 5)
     --spacelim=#      The maximum percentage of available space to use up
                       (as returned from the mmlsquota command).
