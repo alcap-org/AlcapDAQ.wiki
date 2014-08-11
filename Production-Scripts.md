@@ -17,29 +17,32 @@ If run with no arguments you get this help message
 
 ```
 Usage: ./run_production.py --production=PROD_TYPE [optional arguments...]
---------------------------------------------------------------------------------
+----------------------------------------------------------------------------
 This program checks the production database located at
 $HOME/data/production.db and takes care of downloading, submitting,
-and cleanup, and updates the database accordingly so multiple people can process
-at the same time.
---------------------------------------------------------------------------------
+and cleanup, and updates the database accordingly so multiple people can
+process at the same time.
+----------------------------------------------------------------------------
 Required:
     --production=PROD_TYPE
                     The production type (alcapana or rootana).
 Optional:
     -h, --help        Print this help then exit.
     --usage           Print this help then exit.
-    --version=#       Version number to produce. Default is highest production
-                      version number in production table. If issued with
-                      --new and --production=rootana, this flag tells us which
-                      alcapana version to produce from. If issued with --new and
-                      --production=alcapana, an exception is thrown.
-    --new=TAG         Start a new production, incrememted once from the highest
-                      number present in productions table. The software tag in
-                      GitHub must be provided for bookkeeping.
-    --pause=#         Wait # seconds between the event loop, which checks for
-                      finished jobs and runs to download.
+    --version=#       Version number to produce. Default is highest
+                      production version number in production table. If
+                      issued with --new and --production=rootana, this flag
+                      tells us which alcapana version to produce from. If
+                      issued with --new and --production=alcapana, an
+                      exception is thrown.
+    --new=TAG         Start a new production, incrememted once from the
+                      highest number present in productions table. The
+                      software tag in GitHub must be provided for
+                      bookkeeping.
+    --pause=#         Wait # seconds between the event loop, which checks
+                      for finished jobs and runs to download.
                       (Default: 5)
+                                                                            
     --nproc=#         Maximum number of processes to submit to the grid
                       simultaneously.
                       (Default: 10)
