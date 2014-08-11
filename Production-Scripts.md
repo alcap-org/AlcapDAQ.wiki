@@ -8,7 +8,7 @@ All scripts discussed here are located at ```analyzer/batch/jobscripts```, excep
 
 # Minimum requirements
 
-You must have your netrc file setup and a link to the production database at ```~quirk_j/data/production.db```.
+You must have your netrc file setup.
 
 
 # run_production.py
@@ -16,7 +16,7 @@ You must have your netrc file setup and a link to the production database at ```
 If run with no arguments you get this help message
 
 ```
-Usage: ./run_production --production=PROD_TYPE [optional arguments...]
+Usage: ./run_production.py --production=PROD_TYPE [optional arguments...]
 --------------------------------------------------------------------------------
 This program checks the production database located at
 $HOME/data/production.db and takes care of downloading, submitting,
@@ -27,30 +27,45 @@ Required:
     --production=PROD_TYPE
                     The production type (alcapana or rootana).
 Optional:
-    -h, --help      Print this help then exit.
-    --usage         Print this help then exit.
-    --version=#     Version number to produce. Default is highest production
-                    version number in production table.
-    --new=TAG       Start a new production, incrememted once from the highest
-                    number present in productions table. The software tag in
-                    GitHub must be provided for bookkeeping.
-    --pause=#       Wait # seconds between the event loop, which checks for
-                    finished jobs and runs to download.
-                    (Default: 5)
-    --nproc=#       Maximum number of processes to submit to the grid
-                    simultaneously.
-                    (Default: 10)
-    --nprep==#      Maximum number of MOIDAS files to have downloaded in
-                    addition to the one running on the grid. This means have,
-                    at most, NPROC + NPREP MIDAS files at once.
-                    (Default: 5)
-    --spacelim=#    The maximum percentage of available space to use up
-                    (as returned from the mmlsquota command).
-                    (Default: 90)
+    -h, --help        Print this help then exit.
+    --usage           Print this help then exit.
+    --version=#       Version number to produce. Default is highest production
+                      version number in production table. If issued with
+                      --new and --production=rootana, this flag tells us which
+                      alcapana version to produce from. If issued with --new and
+                      --production=alcapana, an exception is thrown.
+    --new=TAG         Start a new production, incrememted once from the highest
+                      number present in productions table. The software tag in
+                      GitHub must be provided for bookkeeping.
+    --pause=#         Wait # seconds between the event loop, which checks for
+                      finished jobs and runs to download.
+                      (Default: 5)
+    --nproc=#         Maximum number of processes to submit to the grid
+                      simultaneously.
+                      (Default: 10)
+    --nprep==#        Maximum number of MOIDAS files to have downloaded in
+                      addition to the one running on the grid. This means have,
+                      at most, NPROC + NPREP MIDAS files at once.
+                      (Default: 5)
+    --spacelim=#      The maximum percentage of available space to use up
+                      (as returned from the mmlsquota command).
+                      (Default: 90)
+    --display         Use a ncurses display.
+    --modules=FILE    Use modules file FILE for rootana production.
+                      For alcapana still uses hardcoded MODULES file.
+                      (Default: production.cfg)
+    --dataset=SET     Only process files from dataset SET. Valid values are
+                      Al100, Al50awithoutNDet2, Al50awithNDet2, Al50b, SiR2,
+                      SiR21pct, SiR23pct, Si16P, and Common. Multiple can be
+                      specified with multiple --dataset=SET.
+                      (Default: All datasets.)
+    --database=DB     SQLite3 database to use for production. If it doesn't
+                      exist, it will not be created.
+                      (Default: ~/data/production.db)
 
 ```
 
-The production type tells the script whether to submit alcapana or rootana jobs, and should be a string indicating such. Rootana is not implemented fully yet, so as of the writing of this article you'll get an error. The version number is possible overkill, but if there are multiple productions going on (say we're comparing one to another), this can help specify. If omitted, the production matching PROD_TYPE with the highest version number is used. If a new production needs to be started, the ```new``` argument paired with the GitHub software tag should be used. The ```new``` and ```version``` arguments are mutually exclusive. The version number is incremented for a new production from the highest version number in the database for the requested production type.
+The production type tells the script whether to submit alcapana or rootana jobs, and should be a string indicating such. The version number serves two puposes. If there are multiple productions of a certain type going on, this specifies which one. If omitted, the production matching PROD_TYPE with the highest version number is used. If a new production needs to be started, the ```new``` argument paired with the GitHub software tag should be used. The ```new``` argument changes the behavior of the ```version``` argument. Each production is based on a version of something else. For rootana, you need to tell it which version of alcapana to run on. The version number is incremented for a new production from the highest version number in the database for the requested production type.
 
 The ```nproc``` and ```nprep``` are if you would like to do more or less production at a time. The MIDAS files for an alcapana run are downloaded ahead of job submission, and ```nprep``` tells us how many to have ready. The default is 5. For ```nproc``` the default is 10. Whether or not these numbers are unreasonably small or large is not known; we could probably bump ```nproc``` up to 100 as the job submission system should take care of prioritizing the jobs if we submit too many.
 
@@ -58,13 +73,21 @@ There is a loop that runs every ```pause``` seconds checking for things to downl
 
 There is a finite amount of space on the Merlin cluster, and when running this script if the amount of space starts dwindling, new files are no longer downloaded and only whatever has been submitted to the grid so far is continued with. If space opens up as old files are deleted, the script will download more. The fraction of space you want to keep available on Merlin is about 100%-```spacelim```%. That is, once per cycle the script checks if the disk usage is less than ```spacelim```%. The default is 90 (percent).
 
+The ```modules``` argument is just for rootana production, and tells the submitted jobs which modules file to load. For alcapana the MODULES file is a compilation list and its location is hardcoded elsewhere anyway.
+
+The ```dataset``` argument means submit jobs only from that dataset. If a new production is started with this argument, the production itself contains all datasets. This argument only effects this instance of the job scripts and which files it will run on.
+
+The ```database``` argument indicates the run database to use. The default is the shared ~/data/production.db. This can be useful if you want to do your own private production without messing around with the main database, though extraneous tables in ~/data/production.db shouldn't cause problems. This can also be useful for getting a feel for how the run scripts work. **WARNING** Since your own copy of the database will, at the time of this writing, use the same data directory as the main one, you could have filename clashes. Be wary.
+
+Finally, the ```display``` argument uses a curses display for a nice look at the status of the production. It looks funky if lots of runs fail in a row for some reason.
+
 An example of how to run this and start a new production is (notice the version in the production table does not have to line up with the tagged code name)
 
 ```
-./run_production.py --production=alcapana --new=alcapana_v4
+./run_production.py --production=rootana --new=rootana_v2.1 --version=3
 ```
 
-And you'll see
+And you'll see something like
 
 ```
 INFO: Starting new production, version 8
@@ -190,7 +213,7 @@ The status can be any of <b>N</b>ot yet claimed, <b>C</b>laimed, <b>R</b>unning,
 
 The last two are the log files, which are just the standard output and standard error of the grid scripts.
 
-The *modules* column is a bit less nice to show. The entirety of the MODULES file in ```analyzer/work/production/``` is stored here (it's not uncommon to store entire files, called BLOBs, in a database apparently). There is a fair amount of repetitiveness here, and maybe we could just store a single instance in a \[user\]/data/modules/alcapana/ directory later and just point to it here. But, because the MODULES file doesn't have such a natural resting place, this is where it exists for now. The rootana production tables will be similar.
+The *modules* column is a bit less nice to show. The entirety of the MODULES file in ```analyzer/work/production/``` is stored here (it's not uncommon to store entire files, called BLOBs, in a database apparently). There is a fair amount of repetitiveness here, and maybe we could just store a single instance in a \[user\]/data/modules/alcapana/ directory later and just point to it here. But, because the MODULES file doesn't have such a natural resting place, this is where it exists for now. The rootana production tables are similar. They have an *out* column and no *tree*, *hist*, or *odb* column.
 
 # Production executable
 
@@ -199,14 +222,14 @@ This is a natural place to mention the batch scripts have been modified to run t
 
 # Output files
 
-The new location for files is going to be the same as before, except they'll be an additional level deep in a version directory, like ```data/tree/tree02091.root``` would become ```data/tree/v9/tree02091.root```, and the same goes for the histograms, logs, and ODB dumps. The motivation for this is that we can later on more easily delete files we know are old. Symbolic links to the most recent version are stored in the old directory, however. So you'll see ```data/tree/tree02091.root``` should point to ```data/tree/v9/tree02091.root``` until you do a new production. This means we can tell rootana what version of alcapana to run on. We'll probably never do this, but the option is there. The two strongest reasons for doing this are probably backward compatibility and the natural feel it has (for quirk_j, anyway).
+The new location for files is going to be the same as before, except they'll be an additional level deep in a version directory, like ```data/tree/tree02091.root``` would become ```data/tree/v9/tree02091.root```, and the same goes for the histograms, logs, and ODB dumps. The motivation for this is that we can later on more easily delete files we know are old. This means we can tell rootana what version of alcapana to run on. We'll probably never do this, but the option is there.
 
-Also the log files have been moved from any version control directory.
+Also the log files have been moved from any version controlled directory.
 
 
 # Race conditions
 
-The database has a locking feature, and whenever a user is supposed to make an update based off of information currently in the database, the database is first locked, the info is read, and then the database is updated (for instance, when you read the list of unclaimed runs, you lock the database so that someone doesn't claim the run between your read and your write). The python SQLite library has a default 5 second timeout, but all of our operations take on the order of tenths of a second, so even if you request a lock on the database and every single member of AlCap has a lock request before you, the program will not crash because that's still going to be less than the timeout.
+The database has a locking feature, and whenever a user is supposed to make an update based off of information currently in the database, the database is first locked, the info is read, and then the database is updated (for instance, when you read the list of unclaimed runs, you lock the database so that someone doesn't claim the run between your read and your write). The python SQLite library has a default 5 second timeout, but all of our operations take on the order of tenths of a second, so even if you request a lock on the database and every single member of AlCap has a lock request before you, the program should not crash because that's still going to be less than the timeout.
 
 However, if the database gets locked through another interactive session, the production will crash.
 
