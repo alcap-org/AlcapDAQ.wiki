@@ -1,4 +1,6 @@
-## Picture Books
+## Picture Books (Old)
+
+**Note that there is now a new program to use for generating picture books [here](Picture Books New)**
 
 This is an updated version of the documentation in [elog:79](https://muon.npl.washington.edu/elog/mu2e/Analysis-R13/79).
 
