@@ -17,6 +17,7 @@ We'll update this wiki with tutorials and instructions of how to use various thi
 
 [Pulse Viewer](Pulse Viewer)
 
-[Picture Books](Picture Books)
+[Picture Books (New)](Picture Books New)
+[Picture Books (Old)](Picture Books)
 
 [Production Scripts](Production Scripts)
