@@ -1,8 +1,8 @@
 # Contents
-[Overview](#overview)
-[Command Line Usage](#command-line-usage)
-[Modules](#modules)
-[Calibration Database](#calibration-database)
+1.[Overview](#overview)
+2.[Command Line Usage](#command-line-usage)
+3.[Modules](#modules)
+4.[Calibration Database](#calibration-database)
 
 ## Overview
 Rootana is the ROOT-based analyzer and will be the main program we use for our offline analysis.
