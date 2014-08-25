@@ -1,6 +1,6 @@
 # Layout
 
-There are currently two tables in this database. If either table is not found, an exception is thrown early on in the program. However, if rootana is invoked with the `-c` option (**c**alibration), then rootana will continue even if the tables aren't found. This is because rootana expects to be doing some sort of calibration pass on the data (though it doesn't know what). If later on, information is requested from a table that wasn't found, an exception is thrown.
+There are currently two tables in this database. If either table is not found, an exception is thrown early on in the program. However, if rootana is invoked with the `-c` option (**c** alibration), then rootana will continue even if the tables aren't found. This is because rootana expects to be doing some sort of calibration pass on the data (though it doesn't know what). If later on, information is requested from a table that wasn't found, an exception is thrown.
 
 # Updating
 
