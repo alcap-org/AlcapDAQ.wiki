@@ -1,0 +1,62 @@
+# Layout
+
+There are currently two tables in this database. If either table is not found, an exception is thrown early on in the program. However, if rootana is invoked with the `-c` option (**c**alibration), then rootana will continue even if the tables aren't found. This is because rootana expects to be doing some sort of calibration pass on the data (though it doesn't know what). If later on, information is requested from a table that wasn't found, an exception is thrown.
+
+# Updating
+
+To update the database, first you must run with the correct modules files and whatnot. Then you'll get some files `calib.<run number>.<calibration type>.csv`. After checking these out by eye, you can upload them to the database of your choice
+
+```
+AlcapDAQ/analyzer/rootana/scripts/merge_calibration_database.py <database> <csv file 1> <csv file 2> ...
+```
+
+It will make the necessary tables and columns in the database.
+
+## Pedestals and Noises
+
+This has 4 columns, `run`, `channel`, `pedestal`, and `noise`. The information can be accessed with `double SetupNavigator::GetPedestal(const IDs::channel&)` and `double SetupNavigator::GetNoise(const IDs::channel&)`. To produces this information, the pedestalsandnoise_calib.cfg modules file can be used. It's a short file:
+
+```
+list_modules
+dump_contents
+
+[ MODULES ]
+peds = PlotTPI_PedestalAndNoise
+
+[ peds ]
+n_samples=5
+export_sql=true
+```
+
+This indicated that the first 5 samples (if available, fewer if not) will be used to calculate the average pedestal for each pulse, as well as the standard deviation per pulse. The values are histogrammed. If `export_sql=true` (default: false), then the mean of the pedestal and noise calculations are output to a CSV file named `calib.run#####.PedestalAndNoise.csv`.
+
+## Coarse Timing Offsets
+
+This table has at least two columns, `run` and `channel`. However, there is a variable number of columns after that. For each generator used to calculate the timing offset, a column named after the generator's string is used. When calculating the offset, though, generators need to be told *not* to load the timing offset (if it exists) from the database. This is done with `no_time_shift=true`. The coder must put this in explicitly for each generator. This part of the generators configuration string is stripped before trying to read from the database. For instance `FirstComplete(0.50, true)`, `FirstComplete(0.50, false)`, and `FirstComplete(0.50)` all look for the same table in the database: `FirstComplete#{constant_fraction=0.50}`.
+
+If you later was to use a different parameter related to the timing, you need to run the calibration again.
+
+You can grab the offset with `double SetupNavigator::GetCoarseTimeOffset(const IDs::source&)`
+The modules file timeoffset_calib.cfg can be used, and is a bit more complicated than the previous one. Below is just part of the file showing calculation of the offset for the thick right silicon slow channel and the germanium fast.
+
+```
+list_modules
+dump_contents
+
+[ MODULES ]
+analyse_pulses = MakeAnalysedPulses
+r2s = PlotTAP_TDiff(SiR2-S, muSc, 3000., 3500., true)
+gf = PlotTAP_TDiff(Ge-F, muSc, 29000., 34000., true)
+
+[ analyse_pulses ]
+muSc=FirstComplete(0.60,true)
+muSc+=FirstComplete(0.90,true)
+SiR2-S=FirstComplete(0.60,true)
+Ge-F=FirstComplete(0.90,true)
+```
+
+In the PlotTAP_TDiff module, we're saying plot a detector against muSc, bin in the timing window 3000ns-3500ns for the silicon and 29us-34us for the germanium. And the true is for the export_sql argument. It forces the outputting of calib.run#####.CoarseTimeOffset.csv.
+
+### Pitfalls
+
+There are a number of problems here. If the parameter order changes, new parameters are introduced, or you use "0.5" instead of "0.50" the timing offset that was correctly calculated for your generator won't be loaded, and you'll have to copy the data over to a new column in the calibration DB.
