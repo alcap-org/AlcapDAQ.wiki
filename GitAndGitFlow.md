@@ -99,6 +99,14 @@ So.  **Solution:**
 
 Then I was able to checkout my feature again and continue as if nothing happened.  I would have gotten away with my foolishness if it wasn't for this wiki...
 
+##### Using git cherry-pick
 Also, it seems like `git cherry-pick` can do similar things, but more powerfully:
 - http://www.git-scm.com/docs/git-cherry-pick/1.7.3.3
 - http://www.williambharding.com/blog/git/git-move-commit-to-another-branch/
+
+Steps:
+1.  Use `git log` to select the commit hash to copy over
+2. Change to the branch you want to work on (`git checkout SOME-BRANCH-NAME`).
+3. Use `git cherry-pick COMMIT-HASH` to bring over the commit from the other branch
+4. Repeat step 3 until all commits are brought over.
+5. Undo the commits from the first (incorrect) branch, with `git reset` as above.
