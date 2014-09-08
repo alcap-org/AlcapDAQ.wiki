@@ -23,7 +23,7 @@
 * Monte Carlo
     * Geometry
         * Code to switch between setups
-    * Tolerances (AE: What are we looking at as output here? Just the number of protons?)
+    * Tolerances (AE: What are we looking at as output here? Just the change in the number of protons?)
         * Angle and position of target
         * Angle and position of silicon
         * Angle and position of germanium
