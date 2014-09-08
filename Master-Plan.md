@@ -25,10 +25,10 @@
             * How to implement
 * Monte Carlo
     * Geometry
-        * Code to switch between setups
+        * Code to switch between setups (done)
         * Decide location for NDet for next run
         * Where do muons stop?
-    * Tolerances
+    * Tolerances **[Andy E]**
 
         > AE: What are we looking at as output here? Just the change in the number of protons?
         * Angle and position of target
