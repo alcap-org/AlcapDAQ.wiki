@@ -1,5 +1,5 @@
 * Proton Energy Spectrum
-    * Transfer Function
+    * Transfer Function (AE: Is this just the energy loss of the protons coming out of the stopping target?)
         * Active target pileup separation
             * Tail-to-total
             * Pulse templates
@@ -23,12 +23,16 @@
 * Monte Carlo
     * Geometry
         * Code to switch between setups
-    * Tolerances
+    * Tolerances (AE: What are we looking at as output here? Just the number of protons?)
         * Angle and position of target
         * Angle and position of silicon
         * Angle and position of germanium
         * Angle and position of liquid scintillators
-    * Efficiency 
+    * Efficiency
+      * Acceptance of Si
+      * Acceptance of Ge (already done)
+      * Particle ID cuts
+      * (AE: Any others?)
 * Germanium Spectrum
     * Timing with muSc (offset, resolution)
     * Timing with active target (offset, resolution)
