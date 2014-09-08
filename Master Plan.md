@@ -1,5 +1,5 @@
 * Proton Energy Spectrum
-    * Transfer Function (AE: Is this just the energy loss of the protons coming out of the stopping target?)
+    * Transfer Function (AE: Is this just the energy loss of the protons coming out of the stopping target? JQ: Yes)
         * Active target pileup separation
             * Tail-to-total
             * Pulse templates
@@ -9,8 +9,8 @@
             * Fast/Slow pairing
                 * Timing resolution between fast/slow
                 * Number unpaired fast/slow
-                    * Function of timing
-                    * Function of energy
+                    * Function of timing **[Ben K / John Q]**
+                    * Function of energy **[Ben K / John Q]**
                 * TDetectorPulse code
                 * Energy for fast vs energy of slow
                 * Timing of fast vs timing of slow
@@ -31,14 +31,15 @@
     * Efficiency
       * Acceptance of Si
       * Acceptance of Ge (already done)
+      * Acceptance of NDets
       * Particle ID cuts
       * (AE: Any others?)
 * Germanium Spectrum
-    * Timing with muSc (offset, resolution)
+    * Timing with muSc (offset, resolution) **[John Q]**
     * Timing with active target (offset, resolution)
-    * Energy resolution and efficiencies
-        * Calibration runs (how good is the fit to eff/energy)
-    * Gain drift
-        * Run-by-run fix
-        * Drift per run
-    * Identify peaks
+    * Energy resolution and efficiency **[John Q]**
+        * Calibration runs (how good is the fit to eff/energy) **[John Q]**
+    * Gain drift **[John Q]**
+        * Run-by-run fix **[John Q]**
+        * Drift per run **[John Q]**
+    * Identify peaks **[John Q]**
