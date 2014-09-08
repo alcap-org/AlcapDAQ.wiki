@@ -3,7 +3,10 @@
 We'll update this wiki with tutorials and instructions of how to use various things. Feel free to edit and add stuff as you learn :)
 
 ### General Development
+[Installation Instructions](Installation) - instructions on how to install AlcapDAQ
+
 [Git and Git Flow](GitAndGitFlow) - some instructions on using git and git flow
+
 [Merging And Tagging a New Master Version](NewMasterVersion) - instructions to merge and tag a new master version
 
 ### Alcapana
