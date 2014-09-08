@@ -1,8 +1,11 @@
 * Proton Energy Spectrum
-    * Transfer Function (AE: Is this just the energy loss of the protons coming out of the stopping target? JQ: Yes)
-        * Active target pileup separation
-            * Tail-to-total
-            * Pulse templates
+    * Transfer Function  
+
+      > AE: Is this just the energy loss of the protons coming out of the stopping target?  
+      > JQ: Yes
+    * Active target pileup separation
+       * Tail-to-total
+       * Pulse templates
     * dE vs E
         * Si thick/thin pairing
             * Timing between thick/thin
@@ -25,11 +28,15 @@
         * Code to switch between setups
         * Decide location for NDet for next run
         * Where do muons stop?
-    * Tolerances (AE: What are we looking at as output here? Just the change in the number of protons?)
+    * Tolerances
+
+        > AE: What are we looking at as output here? Just the change in the number of protons?
         * Angle and position of target
         * Angle and position of silicon
         * Angle and position of germanium
         * Angle and position of liquid scintillators
+
+        > RPL: I think for a first attempt it will suffice just to move the target about, in order to get feel for the size of the effects.  I suggest we move the target 1cm forward/back and left/right [the post-run alignment survey suggested ~2cm IIRC] and rotate it CW/CCW around the vertical by ~arctan(1cm/6cm) ~ 10 degrees.  If it is quick we could do additional points at 2x or .5x that size &/or combinations.
     * Efficiency
       * Acceptance of Si
       * Acceptance of Ge (already done)
@@ -61,3 +68,13 @@
     * Rate of stops in arms
     * Veto counter efficiency
     * MuScA efficiency
+* Look at beam (momentum) tune runs to calibrate stopping depth
+    * Can we deduce the stopping depth from this data? 
+      * In principle:
+         * Identify near-surface stop mometnta from front back by overall rates
+         * L-R comparison then gives energy loss for near-full thickness
+         * Identify centre point by L-R equality.
+      * In practice it may not be that simple...
+
+* Beam Off / Target out / Positive muon background runs
+          
