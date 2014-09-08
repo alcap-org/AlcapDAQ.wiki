@@ -15,7 +15,9 @@ There are some instructions from Peter in [elog:170](https://muon.npl.washington
 > make
 > cd ../compress
 > make
-> cd ../work/production
+> cd ../work/
+> cp production/ your_user_name/
+> cd your_user_name/
 > make
 > cd ../../rootana
 > make
