@@ -4,7 +4,7 @@ Installation
 There are some instructions from Peter in [elog:170](https://muon.npl.washington.edu/elog/mu2e/Analysis-R13/170). I'm currently trying to install on a new laptop so will make any necessary corrections.
 
 ```
-> git clone https://github.com/alcap-org/AlcapDAQ.git
+> git clone git@github.com:alcap-org/AlcapDAQ.git
 > cd AlcapDAQ/
 > ./install-sqlite3.sh
 > ./install-root.sh (for Ubuntu 14.04 I needed to update to root-v5.34.20 from root-v5.34.18)
