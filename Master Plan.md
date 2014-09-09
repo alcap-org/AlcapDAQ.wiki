@@ -3,8 +3,8 @@
 
       > AE: Is this just the energy loss of the protons coming out of the stopping target?  
       > JQ: Yes
-    * Active target pileup separation
-       * Tail-to-total
+    * Active target pileup separation  **[Ben K]**
+       * Tail-to-total, [elog:166](https://muon.npl.washington.edu/elog/mu2e/Analysis-R13/166)
        * Pulse templates
     * dE vs E
         * Si thick/thin pairing
@@ -20,7 +20,7 @@
             * Number unpaired thick/thin
                * Function of timing
                * Function of energy
-        * Energy calibration
+        * Energy calibration **[Ben K]**
             * Code to load
             * How to implement
 * Monte Carlo
@@ -63,11 +63,14 @@
 * Neutron Spectrum
     * Total rate
     * Design for next run
-* Stopped muons
-    * Percent punch through
+* Stopped muons   **[Ben K]**
+    >  Ben K:  I'd like to look at this once the energy calibration is done.  I'll use the muon centred tree I think.  The MuPC data needs adding, which will require a rerun of alcapana and I believe Peter W is looking into.  
+    * Want MuPC data added -> Need to rerun alcapana  
+    * Percent punch through 
     * Rate of stops in arms
     * Veto counter efficiency
     * MuScA efficiency
+    * Active target
 * Look at beam (momentum) tune runs to calibrate stopping depth
     * Can we deduce the stopping depth from this data? 
       * In principle:
