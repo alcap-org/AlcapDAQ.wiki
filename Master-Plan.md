@@ -64,7 +64,8 @@
     * Total rate
     * Design for next run
 * Stopped muons   **[Ben K]**
-    >  Ben K:  I'd like to look at this once the energy calibration is done.  I'll use the muon centred tree I think.  The MuPC data needs adding, which will require a rerun of alcapana and I believe Peter W is looking into.  
+    
+    >  Ben K:  I'd like to look at this once the energy calibration is done, though would be happy to work alongside someone else.  I'll use the muon centred tree I think unless there are other ways to do this that people can think of.  The MuPC data probably needs adding, which will require a rerun of alcapana and I believe Peter W is looking into.  
     * Want MuPC data added -> Need to rerun alcapana  
     * Percent punch through 
     * Rate of stops in arms
