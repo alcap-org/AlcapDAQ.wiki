@@ -60,7 +60,7 @@
     * Muon counting
         * Compare to active target
         * Compare to MC
-* Neutron Spectrum  **[Damien A]**
+* Neutron Spectrum  **[Damien A, Daniel A]**
     * Total rate
     * Design for next run
 * Stopped muons   **[Ben K]**
