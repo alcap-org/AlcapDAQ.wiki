@@ -42,6 +42,7 @@
       * Acceptance of Ge (already done)
       * Acceptance of NDets  **[Damien A]**
       * Particle ID cuts **[Nam]**
+      * Muon veto efficiency
       * (AE: Any others?)
     * Timing
         * TDiff
