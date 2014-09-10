@@ -1,5 +1,5 @@
 * Proton Energy Spectrum
-    * Transfer Function  
+    * Transfer Function  **[Nam]**
 
       > AE: Is this just the energy loss of the protons coming out of the stopping target?  
       > JQ: Yes
