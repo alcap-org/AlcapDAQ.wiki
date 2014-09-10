@@ -27,7 +27,7 @@
     * Geometry
         * Code to switch between setups (done)
         * Decide location for NDet for next run
-        * Where do muons stop?
+        * Where do muons stop? **[Nam]**
     * Tolerances **[Andy E]**
 
         > AE: What are we looking at as output here? Just the change in the number of protons?
@@ -41,7 +41,7 @@
       * Acceptance of Si
       * Acceptance of Ge (already done)
       * Acceptance of NDets  **[Damien A]**
-      * Particle ID cuts
+      * Particle ID cuts **[Nam]**
       * (AE: Any others?)
     * Timing
         * TDiff
