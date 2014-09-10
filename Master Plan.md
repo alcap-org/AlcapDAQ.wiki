@@ -57,9 +57,9 @@
         * Run-by-run fix **[John Q]**
         * Drift per run **[John Q]**
     * Identify peaks **[John Q]**
-    * Muon counting
-        * Compare to active target
-        * Compare to MC
+    * Muon counting **[Nam]**
+        * Compare to active target (partially done)
+        * Compare to MC (partially)
 * Neutron Spectrum  **[Damien A, Daniel A]**
     * Total rate
     * Design for next run
