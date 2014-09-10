@@ -40,7 +40,7 @@
     * Efficiency
       * Acceptance of Si
       * Acceptance of Ge (already done)
-      * Acceptance of NDets
+      * Acceptance of NDets  **[Damien A]**
       * Particle ID cuts
       * (AE: Any others?)
     * Timing
