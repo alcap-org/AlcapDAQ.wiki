@@ -72,7 +72,7 @@
     * Veto counter efficiency
     * MuScA efficiency
     * Active target
-* Look at beam (momentum) tune runs to calibrate stopping depth
+* Look at beam (momentum) tune runs to calibrate stopping depth **[Andy E]**
     * Can we deduce the stopping depth from this data? 
       * In principle:
          * Identify near-surface stop mometnta from front back by overall rates
