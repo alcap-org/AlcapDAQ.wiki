@@ -79,7 +79,7 @@ See [here](rootana-create-module) for a walk-through to setup a new module.
 
 ## Calibration Database
 
-There is a database currently stored for each person at `AlcapDAQ/analyzer/rootana/calibration.db`. There are currently two tables: PedestalAndNoise and CoarseTimeOffset. That is the pedestal averaged over a run and its standard deviation, as well as, roughly, the timing offset with respect toe the muSc. Information on how to use and produce the DB can be found [here](Calibration_Database).
+There is a database currently stored for each person at `AlcapDAQ/analyzer/rootana/calibration.db`. There are currently three tables: PedestalAndNoise, CoarseTimeOffset, and EnergyCalibration. That is the pedestal averaged over a run and its standard deviation, roughly the timing offset with respect to the muSc, and finally the energy calibration constants from fits and the associated errors and fitting measures returned by ROOT. Information on how to use and produce the DB can be found [here](Calibration_Database).
 
 ## Access to data within the code
 Access to all data within rootana is handled by the [EventNavigator](rootana_eventNavigator).
