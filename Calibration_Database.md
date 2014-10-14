@@ -4,7 +4,7 @@ There are currently two tables in this database. If either table is not found, a
 
 # Updating
 
-To update the database, first you must run with the correct modules files and whatnot. Then you'll get some files `calib.<run number>.<calibration type>.csv`. After checking these out by eye, you can upload them to the database of your choice
+To update the database, first you must run with the correct modules files and whatnot. Then you'll get some files `calib.<run number>.<calibration type>.csv` for the pedestal/noise/timing and `calib.GeEnergy.csv` for the germanium energy calibration. After checking these out by eye, you can upload them to the database of your choice
 
 ```
 AlcapDAQ/analyzer/rootana/scripts/merge_calibration_database.py <database> <csv file 1> <csv file 2> ...
@@ -60,3 +60,8 @@ In the PlotTAP_TDiff module, we're saying plot a detector against muSc, bin in t
 ### Pitfalls
 
 There are a number of problems here. If the parameter order changes, new parameters are introduced, or you use "0.5" instead of "0.50" the timing offset that was correctly calculated for your generator won't be loaded, and you'll have to copy the data over to a new column in the calibration DB.
+
+
+## Energy Calibration
+
+Right now only the germanium energy calibration has any sort of automation, motivated by the shift in gain from dataset-to-dataset. The calibration is a multipoint in situ fitting of certain background/activation peaks. The columns are `run`, `channel`, `gain`, `gain_err`, `offset`, `offset_err`, `chi2`, and `ndf`. The channel column is included to be friendly to other calibrations introduced in the future. The calibration is a line of the form `Energy = gain*ADC + offset`, with the `*_err` columns the error on the two parameters returned by the ROOT fitting procedure to that line. The Chi2 and NDF (Number of degrees of freedom) are also from that linear fit.
