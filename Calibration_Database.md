@@ -65,3 +65,52 @@ There are a number of problems here. If the parameter order changes, new paramet
 ## Energy Calibration
 
 Right now only the germanium energy calibration has any sort of automation, motivated by the shift in gain from dataset-to-dataset. The calibration is a multipoint in situ fitting of certain background/activation peaks. The columns are `run`, `channel`, `gain`, `gain_err`, `offset`, `offset_err`, `chi2`, and `ndf`. The channel column is included to be friendly to other calibrations introduced in the future. The calibration is a line of the form `Energy = gain*ADC + offset`, with the `*_err` columns the error on the two parameters returned by the ROOT fitting procedure to that line. The Chi2 and NDF (Number of degrees of freedom) are also from that linear fit.
+
+### Germanium Calibration
+
+The germanium energy calibration is not as simple as the above and is currently a multistep process. Below are the steps.
+
+#### Step 1
+Run rootana with the ge.cfg modules file on as much of the dataset of interest as you can. To get enough statistics, several runs have to be merged together.
+```
+$ AlcapDAQ/analyzer/batch/jobscripts/run_production.py --production=rootana --new=geenergycalib --version=3 --database=~/production.db --modules=AlcapDAQ/analyzer/rootana/configurations/ge.cfg --dataset=Al50b
+```
+
+#### Step 2
+
+Run the merge script, which takes 5 arguments: group size (how many runs to hadd), production database, calibration database, ODB directory, and rootana output directory
+```
+$ AlcapDAQ/analyzer/rootana/scripts/merge_group.sh 5 ~/production.db ~/calibration.db ~/data/odb ~/data/out/v999
+```
+The output is a bunch of files <dataset>_#.root, as well as a new database merge.db with information on the merged files with two tables
+
+|PedestalAndNoise||||
+|file|channel|pedestal|noise|
+|-------|------|--------|--------|
+|Al50b_1|muSc  |3174.9  |0.823   |
+|Al50b_1|SiR2-F|2682.528|1.904542|
+|...    |...   |...     |...     |
+|Al50b_2|muSc  |3174.6  |0.765   |
+|...    |...   |...     |...     |
+|Al100_1|muSc  |3173.2  |1.001   |
+|...    |...   |...     |...     |
+
+|Merge||||
+|file   |runs                    |time         |runtime|
+|-------|------------------------|-------------|-------|
+|Al50b_1|3563 3564 3565 3566 3567|1387604653.92|2836.0 |
+|Al50b_2|3568 3569 3570 3571 3572|1387607518.98|2834.0 |
+|...    |...                     |...          |...    |
+
+    * *PedestalAndNoise*: For each group of runs, the average pedestal and noise.
+
+    * *Merge*: For each group of runs, a text field indicating the runs that were used (SQLite can't store arrays of integers, so this must be processed separately), the weighted average Unix time in seconds of the run, and the total run time of the group (not accounting for any sort of dead time).
+
+#### Step 3
+
+Run the germanium energy run-by-run calibration
+
+
+#### SiR Dataset issue
+
+The Ge calibration does not work on datasets where the germanium fast and slow pulses were not both fed into the UH CAEN. This is because of the way pulses are paired by timestamp. In the future this will need to be modified to rely on TDetectorPulses instead, but not now.
