@@ -84,23 +84,24 @@ $ AlcapDAQ/analyzer/rootana/scripts/merge_group.sh 5 ~/production.db ~/calibrati
 ```
 The output is a bunch of files <dataset>_#.root, as well as a new database merge.db with information on the merged files with two tables
 
-|PedestalAndNoise||||
-|file|channel|pedestal|noise|
-|-------|------|--------|--------|
-|Al50b_1|muSc  |3174.9  |0.823   |
-|Al50b_1|SiR2-F|2682.528|1.904542|
-|...    |...   |...     |...     |
-|Al50b_2|muSc  |3174.6  |0.765   |
-|...    |...   |...     |...     |
-|Al100_1|muSc  |3173.2  |1.001   |
-|...    |...   |...     |...     |
 
-|Merge||||
-|file   |runs                    |time         |runtime|
-|-------|------------------------|-------------|-------|
-|Al50b_1|3563 3564 3565 3566 3567|1387604653.92|2836.0 |
-|Al50b_2|3568 3569 3570 3571 3572|1387607518.98|2834.0 |
-|...    |...                     |...          |...    |
+|PedestalAndNoise|         |          |        |
+| -------------- | ------- | -------- | ------ |
+|*file*          |*channel*|*pedestal*|*noise* |
+|Al50b_1         |muSc     |3174.9    |0.823   |
+|Al50b_1         |SiR2-F   |2682.528  |1.904542|
+|...             |...      |...       |...     |
+|Al50b_2         |muSc     |3174.6    |0.765   |
+|...             |...      |...       |...     |
+|Al100_1         |muSc     |3173.2    |1.001   |
+|...             |...      |...       |...     |
+
+|Merge  |                        |             ||
+| ----- | ---------------------- | ----------- | ------- |
+|*file* |*runs*                  |*time*       |*runtime*|
+|Al50b_1|3563 3564 3565 3566 3567|1387604653.92|2836.0   |
+|Al50b_2|3568 3569 3570 3571 3572|1387607518.98|2834.0   |
+|...    |...                     |...          |...      |
 
     * *PedestalAndNoise*: For each group of runs, the average pedestal and noise.
 
@@ -108,7 +109,19 @@ The output is a bunch of files <dataset>_#.root, as well as a new database merge
 
 #### Step 3
 
-Run the germanium energy run-by-run calibration
+Run the germanium energy run-by-run calibration in the same directory as the merged files
+
+```
+root[0] .L AlcapDAQ/analyzer/rootana/scripts/ge/ge_energy_runbyrun_calib.c
+root[1] ge_energy_runbyrun_calib("merge.db")
+```
+
+Also there will be some plots.
+
+
+#### Step 4
+
+Merge the resulting calib.run#####.Energy.csv files into the database like before.
 
 
 #### SiR Dataset issue
