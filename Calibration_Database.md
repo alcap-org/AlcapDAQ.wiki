@@ -61,6 +61,17 @@ In the PlotTAP_TDiff module, we're saying plot a detector against muSc, bin in t
 
 There are a number of problems here. If the parameter order changes, new parameters are introduced, or you use "0.5" instead of "0.50" the timing offset that was correctly calculated for your generator won't be loaded, and you'll have to copy the data over to a new column in the calibration DB.
 
+## Adding CSV Files to a database
+Use these commands from issue #216
+
+```
+$ ./rootana -i tree.root -o out.root -m configurations/pedestalsandnoise_calib.cfg -c
+...
+$ scripts/merge_calibration_database.py ./calibration.db calib.run?????.PedestalAndNoise.csv
+$ ./rootana -i tree.root -o out.root -m configurations/timeoffset_calib.cfg -c
+...
+$ scripts/merge_calibration_database.py ./calibration.db calib.run?????.CoarseTimeOffset.csv
+```
 
 ## Energy Calibration
 
