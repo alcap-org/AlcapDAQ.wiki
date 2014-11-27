@@ -1,5 +1,7 @@
 # Muonic lifetimes
+* [All in here](http://journals.aps.org/prc/pdf/10.1103/PhysRevC.35.2212)
 * [journals.aps.org/prl/pdf/10.1103/PhysRevLett.7.107](http://journals.aps.org/prl/pdf/10.1103/PhysRevLett.7.107) - Suzuki, Measday and Roalsvig, Phys. Rev. C. 1987
+* [Some Older Lifetimes (referenced in above paper)](https://journals.aps.org/pr/pdf/10.1103/PhysRev.113.679)
 
 # Gamma rays
 * [http://journals.aps.org/prc/abstract/10.1103/PhysRevC.76.035504](http://journals.aps.org/prc/abstract/10.1103/PhysRevC.76.035504)  - Measday et al. , Phys. Rev. C. 2007
