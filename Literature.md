@@ -7,3 +7,14 @@
 # Other
 * [MuLan PRD](http://journals.aps.org/prd/abstract/10.1103/PhysRevD.87.052003) - Volodya et al. Phys. Rev. D, 2013
    - Describes fast template fit method on page 11
+
+
+# General
+* [The nuclear physics of muon capture](http://www.sciencedirect.com/science/article/pii/S0370157301000126) - Measday, {hys. Reports. *354* (2001) 243-409
+
+# Previous Capture Data
+* [Radioisotope production rates by muon capture]() - G. Heusser and T. Kirsten, Nucl. Phys. *A195*, 369-378, (1972)
+
+* [Energy Spectrum of Charged Particles Emitted Following Muon Capture in ${\mathrm{Si}}^{28}$, ]() - S. E. Sobottka and E. L. Wills, Phys. Rev. Lett., *20*, 12, p. 596-598, (1968)
+
+* [Probabilities of Muon Induced Nuclear Reactions Involving Charged Particle Emission] () - A. Wyttenback et. al. Nucl. Phys. *A294*, p.278-292, (1978)
