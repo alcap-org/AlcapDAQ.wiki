@@ -1,5 +1,5 @@
 # Muonic lifetimes
-* [journals.aps.org/prl/pdf/10.1103/PhysRevLett.7.107](journals.aps.org/prl/pdf/10.1103/PhysRevLett.7.107) - Suzuki, Measday and Roalsvig, Phys. Rev. C. 1987
+* [journals.aps.org/prl/pdf/10.1103/PhysRevLett.7.107](http://journals.aps.org/prl/pdf/10.1103/PhysRevLett.7.107) - Suzuki, Measday and Roalsvig, Phys. Rev. C. 1987
 
 # Gamma rays
 * [http://journals.aps.org/prc/abstract/10.1103/PhysRevC.76.035504](http://journals.aps.org/prc/abstract/10.1103/PhysRevC.76.035504)  - Measday et al. , Phys. Rev. C. 2007
