@@ -73,7 +73,7 @@ $ ./rootana -i tree.root -o out.root -m configurations/timeoffset_calib.cfg -c
 $ scripts/merge_calibration_database.py ./calibration.db calib.run?????.CoarseTimeOffset.csv
 ```
 
-## Energy Calibration
+## Energy Calibration *CURRENTLY A BIT OUTDATED, IN PROGRESS*
 
 Right now only the germanium energy calibration has any sort of automation, motivated by the shift in gain from dataset-to-dataset. The calibration is a multipoint in situ fitting of certain background/activation peaks. The columns are `run`, `channel`, `gain`, `gain_err`, `offset`, `offset_err`, `chi2`, and `ndf`. The channel column is included to be friendly to other calibrations introduced in the future. The calibration is a line of the form `Energy = gain*ADC + offset`, with the `*_err` columns the error on the two parameters returned by the ROOT fitting procedure to that line. The Chi2 and NDF (Number of degrees of freedom) are also from that linear fit.
 
