@@ -5,6 +5,7 @@
 
 # Gamma rays
 * [http://journals.aps.org/prc/abstract/10.1103/PhysRevC.76.035504](http://journals.aps.org/prc/abstract/10.1103/PhysRevC.76.035504)  - Measday et al. , Phys. Rev. C. 2007
+* See John's [Elog:254](https://muon.npl.washington.edu/elog/mu2e/Analysis-R13/254) for two more references on x-rays from muonic Si and Ti.
 
 # Other
 * [MuLan PRD](http://journals.aps.org/prd/abstract/10.1103/PhysRevD.87.052003) - Volodya et al. Phys. Rev. D, 2013
