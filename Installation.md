@@ -9,7 +9,7 @@ There are some instructions from Peter in [elog:170](https://muon.npl.washington
 > ./install-sqlite3.sh
 > ./install-root.sh (for Ubuntu 14.04 I needed to update to root-v5.34.20 from root-v5.34.18)
 > . thisdaq.sh
-> cd /analyzer/md5-lib
+> cd analyzer/md5-lib
 > make
 > cd ../../midas/
 > make
