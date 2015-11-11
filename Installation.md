@@ -9,14 +9,14 @@ There are some instructions from Peter in [elog:170](https://muon.npl.washington
 > ./install-sqlite3.sh
 > ./install-root.sh (for Ubuntu 14.04 I needed to update to root-v5.34.20 from root-v5.34.18)
 > . thisdaq.sh
-> cd midas/
-> make
 > cd ../analyzer/md5-lib
+> make
+> cd midas/
 > make
 > cd ../compress
 > make
 > cd ../work/
-> cp production/ your_user_name/
+> cp -r production/ your_user_name/
 > cd your_user_name/
 > make
 > cd ../../rootana
