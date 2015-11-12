@@ -14,6 +14,9 @@ This documentation will have a page for each module in alcapana, explaining what
 ### Instructions
 **Running on a Local Machine**
 
+Data is stored in stallion,
+`/data/alcap/R15b`
+
 To run alcapana you need to use the command:  
 `./alcapana -i run#####.mid -o [hist_file] -T [tree_file]`
 
