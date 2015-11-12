@@ -16,7 +16,7 @@ There are some instructions from Peter in [elog:170](https://muon.npl.washington
 > cd ../compress
 > make
 > cd ../work/
-> cp -r production/ your_user_name/
+> cp -r user/ your_user_name/
 > cd your_user_name/
 > make
 > cd ../../rootana
