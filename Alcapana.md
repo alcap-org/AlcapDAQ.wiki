@@ -19,6 +19,7 @@ Data is stored in stallion,
 
 To run alcapana you need to use the command:
 `./alcapana -i run#####.mid -o [hist_file] -T [tree_file]`
+
 for more information, use `./alcapana -help`
 
 _Note the following information may be outdated!_  
