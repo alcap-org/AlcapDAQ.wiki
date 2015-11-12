@@ -17,8 +17,9 @@ This documentation will have a page for each module in alcapana, explaining what
 Data is stored in stallion,
 `/data/alcap/R15b`
 
-To run alcapana you need to use the command:  
+To run alcapana you need to use the command:
 `./alcapana -i run#####.mid -o [hist_file] -T [tree_file]`
+for more information, use `./alcapana -help`
 
 _Note the following information may be outdated!_  
 You will also need to ensure that you have the correct ODB files loaded: 
