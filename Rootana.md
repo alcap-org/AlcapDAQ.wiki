@@ -24,12 +24,19 @@ Other command line `options` can be printed by just running rootana with no othe
 ```
 ./rootana
 ```
-which currently (28th May '14) gives:
+which currently (13th Jan '16) gives:
 ```
+  -i <filename>          Input root tree file.
+  -o <filename>          Output root tree file.
   -n <count>             Analyze only <count> events.
-     <first> <last>      Analyze only events from <first> to <last>.
-  -r <PSI run number>            Run number specification for the shrubs.
-  -m <modules file>              Name of the MODULES file to be used.
+  -n <first> <last>      Analyze only events from <first> to <last>.
+  -r <PSI run number>    Run number specification for the shrubs.
+  -s <correction file>   Name of the correction file to be used.
+  -m <modules file>      Name of the MODULES file to be used.
+  -c                     Tell the setup navigator that this is a calibration
+                         run, and it might not find all of the tables it needs
+                         in the calibration database but to continue all the
+                         same.
 ```
 All other run-time configuration is currently controlled by the [MODULES file](#modules)
 
